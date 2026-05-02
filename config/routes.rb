@@ -1,6 +1,13 @@
 Rails.application.routes.draw do
   root "events#index"
 
+  namespace :api do
+    namespace :v1 do
+      resource :provision, only: [ :create ]
+      resource :session_transfer, only: [ :create ]
+    end
+  end
+
   namespace :account do
     resource :cancellation, only: [ :create ]
     resource :entropy
