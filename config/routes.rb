@@ -5,6 +5,14 @@ Rails.application.routes.draw do
     namespace :v1 do
       resource :provision, only: [ :create ]
       resource :session_transfer, only: [ :create ]
+
+      resources :system_users, only: [], param: :account_id do
+        member do
+          get :identity, to: "system_users#show_identity"
+          patch :identity, to: "system_users#update_identity"
+          post :board_memberships, to: "system_users#create_board_memberships"
+        end
+      end
     end
   end
 

@@ -67,7 +67,8 @@ Rails.application.configure do
     policy.base_uri :none
 
     policy.form_action :self, *sources.(:form_action)
-    policy.frame_ancestors :self, *sources.(:frame_ancestors)
+    # MIN-846: Allow embedding under app.mindyournow.com and myn.test
+    policy.frame_ancestors :self, "https://app.mindyournow.com", "https://myn.test", *sources.(:frame_ancestors)
 
     # Specify URI for violation reports (e.g., Sentry CSP endpoint)
     policy.report_uri report_uri if report_uri

@@ -16,6 +16,18 @@ json.cache! comment do
     json.url card_url(comment.card)
   end
 
+  # MIN-846: Include parsed mentions for Kaia integration
+  mentions = comment.card.board.users.map { |u| [u.name.downcase, u] }.to_h
+  json.mentions comment.body.to_plain_text.scan(/@(\w+)/).filter_map do |match|
+    user = mentions[match[0].downcase]
+    next unless user
+    {
+      user_id: user.id,
+      username: user.name,
+      position: comment.body.to_plain_text.index("@#{match[0]}")
+    }
+  end
+
   json.reactions_url card_comment_reactions_url(comment.card, comment)
   json.url card_comment_url(comment.card, comment)
 end
