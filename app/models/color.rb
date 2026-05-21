@@ -34,6 +34,11 @@ class Color
     "Aqua" => "var(--color-card-5)",
     "Violet" => "var(--color-card-6)",
     "Purple" => "var(--color-card-7)",
-    "Pink" => "var(--color-card-8)"
+    "Pink" => "var(--color-card-8)",
+    # MIN-846: Mind Your Now priority colours, so MYN-managed boards' columns
+    # match the MYN app exactly (Critical / Opportunity Now / Over the Horizon).
+    "MYN Critical" => "#0C803D",
+    "MYN Opportunity Now" => "#107CC4",
+    "MYN Over the Horizon" => "#F9913B"
   }.collect { |name, value| new(name, value) }.freeze
 end
