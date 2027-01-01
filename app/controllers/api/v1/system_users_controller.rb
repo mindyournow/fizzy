@@ -2,6 +2,7 @@ module Api
   module V1
     class SystemUsersController < ActionController::API
       before_action :ensure_system_api_enabled
+      before_action :authenticate_provisioning_token
       before_action :set_account
 
       # GET /api/v1/system_users/:account_id/identity
@@ -73,6 +74,15 @@ module Api
         def ensure_system_api_enabled
           unless ENV["ALLOW_SYSTEM_API"] == "true"
             head :not_found
+          end
+        end
+
+        def authenticate_provisioning_token
+          expected = ENV["PROVISIONING_TOKEN"]
+          provided = request.headers["Authorization"].to_s[/\ABearer (\S+)\z/i, 1]
+
+          unless expected.present? && provided.present? && ActiveSupport::SecurityUtils.secure_compare(expected, provided)
+            head :unauthorized
           end
         end
 
